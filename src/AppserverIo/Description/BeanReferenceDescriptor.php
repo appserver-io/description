@@ -274,7 +274,7 @@ class BeanReferenceDescriptor extends AbstractReferenceDescriptor implements Bea
         }
 
         // query for the reference position
-        if ($position = (integer) $configuration->getPosition()) {
+        if ($position = (int) $configuration->getPosition()) {
             $this->setPosition($position);
         }
 

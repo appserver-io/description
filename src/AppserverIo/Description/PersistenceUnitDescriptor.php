@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Description;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException;
 use AppserverIo\Psr\EnterpriseBeans\Description\FactoryDescriptorInterface;
@@ -135,7 +135,7 @@ class PersistenceUnitDescriptor extends AbstractNameAwareDescriptor implements P
 
         // merge the shared flag
         if ($shared = $configuration->getShared()) {
-            $this->setShared(Boolean::valueOf(new String($shared))->booleanValue());
+            $this->setShared(Boolean::valueOf(new Strng($shared))->booleanValue());
         }
 
         // load the factory information from the reflection class

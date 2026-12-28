@@ -39,7 +39,7 @@ class ValueNode extends AbstractValueNode
      *
      * @param \AppserverIo\Configuration\Interfaces\ValueInterface $nodeValue The params initial value
      */
-    public function __construct(ValueInterface $nodeValue = null)
+    public function __construct(?ValueInterface $nodeValue = null)
     {
 
         // initialize the UUID

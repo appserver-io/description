@@ -33,7 +33,7 @@ use AppserverIo\Lang\Reflection\ReflectionProperty;
  * @link      https://github.com/appserver-io/description
  * @link      http://www.appserver.io
  */
-class InjectionTargetDescriptorTest extends \PHPUnit_Framework_TestCase
+class InjectionTargetDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -61,9 +61,9 @@ class InjectionTargetDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the descriptor instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->descriptor = new InjectionTargetDescriptor();
     }
@@ -111,10 +111,10 @@ class InjectionTargetDescriptorTest extends \PHPUnit_Framework_TestCase
      * Test the the fromReflectionClass() methods has not yet been implemented.
      *
      * @return void
-     * @expectedException \Exception
      */
     public function testFromReflectionClass()
     {
+        $this->expectException(\Exception::class);
         $this->descriptor->fromReflectionClass(new ReflectionClass('\stdClass'));
     }
 

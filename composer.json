@@ -4,18 +4,18 @@
     "homepage": "https://github.com/appserver-io/description",
     "license": "OSL-3.0",
     "require": {
-        "php": ">=5.4.0",
-        "rhumsaa/uuid": "~2.4",
-        "appserver-io/lang": "~3.0",
-        "appserver-io/properties": "2.1.*",
-        "appserver-io/configuration": "3.0.*",
-        "appserver-io-psr/epb": "~7.0",
-        "appserver-io-psr/servlet": "~4.0",
-        "appserver-io-psr/deployment": "~2.0",
-        "appserver-io-psr/application-server": "2.0.*"
+        "php": ">=8.2",
+        "ramsey/uuid": "^4.7",
+        "appserver-io/lang": "^6.0",
+        "appserver-io/properties": "^4.0",
+        "appserver-io/configuration": "^4.0",
+        "appserver-io-psr/epb": "^8.0",
+        "appserver-io-psr/servlet": "^5.0",
+        "appserver-io-psr/deployment": "^3.0",
+        "appserver-io-psr/application-server": "^3.0"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-0": {

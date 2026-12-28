@@ -29,7 +29,7 @@ namespace AppserverIo\Description\Api\Node;
  * @link      https://github.com/appserver-io/description
  * @link      http://www.appserver.io
  */
-class AbstractValueNodeTest extends \PHPUnit_Framework_TestCase
+class AbstractValueNodeTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,9 +43,9 @@ class AbstractValueNodeTest extends \PHPUnit_Framework_TestCase
      * Initializes an instance of the abstract class we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->abstractValueNode = $this->getMockForAbstractClass('AppserverIo\Description\Api\Node\AbstractValueNode');
     }

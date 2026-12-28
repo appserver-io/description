@@ -31,7 +31,7 @@ use AppserverIo\Properties\Properties;
  * @link      https://github.com/appserver-io/description
  * @link      http://www.appserver.io
  */
-class NodeValueTest extends \PHPUnit_Framework_TestCase
+class NodeValueTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -47,9 +47,9 @@ class NodeValueTest extends \PHPUnit_Framework_TestCase
      * Initializes an instance of the node value class we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->nodeValue = new NodeValue($this->constructorValue);
     }
@@ -95,7 +95,7 @@ class NodeValueTest extends \PHPUnit_Framework_TestCase
 
         // initialize a mock configuration instance
         $mockConfiguration = $this->getMockBuilder($interface = 'AppserverIo\Configuration\Interfaces\ConfigurationInterface')
-                                  ->setMethods(get_class_methods($interface))
+                                  ->onlyMethods(get_class_methods($interface))
                                   ->getMock();
 
         // mock the getValue() method

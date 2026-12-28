@@ -29,7 +29,7 @@ namespace AppserverIo\Description;
  * @link      https://github.com/appserver-io/description
  * @link      http://www.appserver.io
  */
-class DescriptorUtilTest extends \PHPUnit_Framework_TestCase
+class DescriptorUtilTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,10 +46,10 @@ class DescriptorUtilTest extends \PHPUnit_Framework_TestCase
      * Tests the utils trim() method.
      *
      * @return void
-     * @expectedException \Exception
      */
     public function testTrimWithIntegerAndExpectException()
     {
+        $this->expectException(\Exception::class);
         DescriptorUtil::trim(1);
     }
 }

@@ -35,7 +35,7 @@ use AppserverIo\Psr\EnterpriseBeans\Annotations as EPB;
  *
  * @EPB\Stateless(name="SomeName")
  */
-class EnterpriseBeanDescriptorTest extends \PHPUnit_Framework_TestCase
+class EnterpriseBeanDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -70,14 +70,14 @@ class EnterpriseBeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the method we wan to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // initialize the mock descriptor
         $descriptor = $this->getMockBuilder('AppserverIo\Description\EnterpriseBeanDescriptor')
-            ->setMethods(array('getAnnotationClass'))
+            ->onlyMethods(array('getAnnotationClass'))
             ->getMockForAbstractClass();
         $descriptor->getAnnotationReader()->addGlobalIgnoredName('expectedException');
 
@@ -251,11 +251,10 @@ class EnterpriseBeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * name doesn't match when try to merge to descriptor instances.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException
      */
     public function testMergeWithException()
     {
-
+        $this->expectException(\AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException::class);
         // initialize the configuration
         $node = new SessionNode();
         $node->initFromFile(__DIR__ . '/_files/dd-sessionbean.xml');
