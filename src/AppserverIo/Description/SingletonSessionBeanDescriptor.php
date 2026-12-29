@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Description;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Lang\Reflection\ClassInterface;
 use AppserverIo\Psr\EnterpriseBeans\Annotations\Startup;
@@ -278,7 +278,7 @@ class SingletonSessionBeanDescriptor extends SessionBeanDescriptor implements Si
 
         // query for the startup flag
         if ($initOnStartup = (string) $configuration->getInitOnStartup()) {
-            $this->setInitOnStartup(Boolean::valueOf(new String($initOnStartup))->booleanValue());
+            $this->setInitOnStartup(Boolean::valueOf(new Strng($initOnStartup))->booleanValue());
         }
 
         // return the instance

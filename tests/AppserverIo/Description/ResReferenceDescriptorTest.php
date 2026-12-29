@@ -33,7 +33,7 @@ use AppserverIo\Psr\EnterpriseBeans\Annotations\Resource;
  * @link      https://github.com/appserver-io/description
  * @link      http://www.appserver.io
  */
-class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
+class ResReferenceDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -54,14 +54,14 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the descriptor instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // create a mock object for the parent instance
         $parent = $this->getMockBuilder($nameAwareInterface = 'AppserverIo\Psr\EnterpriseBeans\Description\NameAwareDescriptorInterface')
-                       ->setMethods(get_class_methods($nameAwareInterface))
+                       ->onlyMethods(get_class_methods($nameAwareInterface))
                        ->getMock();
 
         // mock the getName() method
@@ -108,7 +108,7 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
     {
         $this->assertInstanceOf(
             'AppserverIo\Description\ResReferenceDescriptor',
-            ResReferenceDescriptor::newDescriptorInstance($this->getMock('AppserverIo\Psr\EnterpriseBeans\Description\NameAwareDescriptorInterface'))
+            ResReferenceDescriptor::newDescriptorInstance($this->getMockBuilder('AppserverIo\Psr\EnterpriseBeans\Description\NameAwareDescriptorInterface')->getMock())
         );
     }
 
@@ -116,10 +116,10 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
      * Test the the fromReflectionClass() methods has not yet been implemented.
      *
      * @return void
-     * @expectedException \Exception
      */
     public function testFromReflectionClass()
     {
+        $this->expectException(\Exception::class);
         $this->descriptor->fromReflectionClass(new ReflectionClass('\stdClass'));
     }
 
@@ -135,7 +135,7 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
         // initialize the reflection property
         $reflectionProperty = $this->getMockBuilder('AppserverIo\Lang\Reflection\ReflectionProperty')
                                    ->setConstructorArgs(array(__CLASS__, array(), array()))
-                                   ->setMethods( array('getClassName', 'getPropertyName'))
+                                   ->onlyMethods( array('getClassName', 'getPropertyName'))
                                    ->getMock();
 
         // mock the methods
@@ -171,7 +171,7 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
         // initialize the reflection method
         $reflectionMethod = $this->getMockBuilder('AppserverIo\Lang\Reflection\ReflectionMethod')
                                  ->setConstructorArgs(array(__CLASS__, array(), array()))
-                                 ->setMethods(array('getClassName', 'getMethodName'))
+                                 ->onlyMethods(array('getClassName', 'getMethodName'))
                                  ->getMock();
 
         // mock the methods
@@ -206,7 +206,7 @@ class ResReferenceDescriptorTest extends \PHPUnit_Framework_TestCase
         // initialize the reflection method
         $reflectionMethod = $this->getMockBuilder('AppserverIo\Lang\Reflection\ReflectionMethod')
                                  ->setConstructorArgs(array(__CLASS__, array(), array()))
-                                 ->setMethods(array('getClassName', 'getMethodName'))
+                                 ->onlyMethods(array('getClassName', 'getMethodName'))
                                  ->getMock();
 
         // mock the methods

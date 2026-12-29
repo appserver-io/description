@@ -1,3 +1,17 @@
+# Version 14.0.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Use Strng and Flt instead of String and Float of appserver-io/lang, the names are reserved
+* Declare nullable parameters explicitly
+* Switch from rhumsaa/uuid to ramsey/uuid 4
+* Switch unit tests to PHPUnit 10.5
+
 # Version 13.0.1
 
 ## Bugfixes

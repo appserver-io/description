@@ -36,7 +36,7 @@ use AppserverIo\Description\Api\Node\SessionNode;
  *
  * @EPB\MessageDriven
  */
-class MessageDrivenBeanDescriptorTest extends \PHPUnit_Framework_TestCase
+class MessageDrivenBeanDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -50,9 +50,9 @@ class MessageDrivenBeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the descriptor instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->descriptor = new MessageDrivenBeanDescriptor();
     }

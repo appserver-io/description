@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Description;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Lang\Reflection\ClassInterface;
 use AppserverIo\Description\Configuration\ConfigurationInterface;
@@ -135,7 +135,7 @@ abstract class EnterpriseBeanDescriptor extends AbstractNameAwareDescriptor impl
 
         // merge the shared flag
         if ($shared = $configuration->getShared()) {
-            $this->setShared(Boolean::valueOf(new String($shared))->booleanValue());
+            $this->setShared(Boolean::valueOf(new Strng($shared))->booleanValue());
         }
 
         // initialize references from the passed deployment descriptor

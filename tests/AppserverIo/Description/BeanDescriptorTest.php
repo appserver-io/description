@@ -35,7 +35,7 @@ use AppserverIo\Psr\EnterpriseBeans\Annotations as EPB;
  *
  * @EPB\Inject
  */
-class BeanDescriptorTest extends \PHPUnit_Framework_TestCase
+class BeanDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -70,9 +70,9 @@ class BeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the method we wan to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // initialize the descriptor
@@ -260,11 +260,10 @@ class BeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * name doesn't match when try to merge to descriptor instances.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException
      */
     public function testMergeWithException()
     {
-
+        $this->expectException(\AppserverIo\Psr\EnterpriseBeans\EnterpriseBeansException::class);
         // initialize the configuration
         $node = new BeanNode();
         $node->initFromFile(__DIR__ . '/_files/dd-bean.xml');

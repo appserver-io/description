@@ -3,7 +3,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/appserver-io/description.svg?style=flat-square)](https://packagist.org/packages/appserver-io/description) 
  [![Total Downloads](https://img.shields.io/packagist/dt/appserver-io/description.svg?style=flat-square)](https://packagist.org/packages/appserver-io/description)
  [![License](https://img.shields.io/packagist/l/appserver-io/description.svg?style=flat-square)](https://packagist.org/packages/appserver-io/description)
- [![Build Status](https://img.shields.io/travis/appserver-io/description/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/description)
+ [![Tests](https://github.com/appserver-io/description/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/description/actions/workflows/tests.yml)
 
 ## Introduction
 

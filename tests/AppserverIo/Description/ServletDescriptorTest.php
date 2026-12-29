@@ -46,7 +46,7 @@ use AppserverIo\Psr\Servlet\ServletResponseInterface;
  *     initParams={ "testParam", "testValue" }
  * )
  */
-class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements ServletInterface
+class ServletDescriptorTest extends \PHPUnit\Framework\TestCase implements ServletInterface
 {
 
     /**
@@ -81,9 +81,9 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
      * Initializes the method we wan to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // initialize the mock descriptor
@@ -254,12 +254,12 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
 
         // create a servlet instance
         $servlet = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletInterface')
-                        ->setMethods(get_class_methods('AppserverIo\Psr\Servlet\ServletInterface'))
+                        ->onlyMethods(get_class_methods('AppserverIo\Psr\Servlet\ServletInterface'))
                         ->getMock();
 
         // create a PHP \ReflectionClass instance
         $phpReflectionClass = $this->getMockBuilder('\ReflectionClass')
-                                   ->setMethods(array('isAbstract', 'isInterface'))
+                                   ->onlyMethods(array('isAbstract', 'isInterface'))
                                    ->disableOriginalConstructor()
                                    ->getMock();
 
@@ -275,7 +275,7 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
 
         // create a ReflectionClass instance
         $reflectionClass = $this->getMockBuilder('AppserverIo\Lang\Reflection\ReflectionClass')
-                                ->setMethods(array('toPhpReflectionClass', 'implementsInterface'))
+                                ->onlyMethods(array('toPhpReflectionClass', 'implementsInterface'))
                                 ->setConstructorArgs(array($servlet, array(), array()))
                                 ->getMock();
 
@@ -304,12 +304,12 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
 
         // create a servlet instance
         $servlet = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletInterface')
-                        ->setMethods(get_class_methods('AppserverIo\Psr\Servlet\ServletInterface'))
+                        ->onlyMethods(get_class_methods('AppserverIo\Psr\Servlet\ServletInterface'))
                         ->getMock();
 
         // create a PHP \ReflectionClass instance
         $phpReflectionClass = $this->getMockBuilder('\ReflectionClass')
-                                   ->setMethods(array('isAbstract', 'isInterface'))
+                                   ->onlyMethods(array('isAbstract', 'isInterface'))
                                    ->disableOriginalConstructor()
                                    ->getMock();
 
@@ -321,7 +321,7 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
 
         // create a ReflectionClass instance
         $reflectionClass = $this->getMockBuilder('AppserverIo\Lang\Reflection\ReflectionClass')
-                                ->setMethods(array('toPhpReflectionClass', 'implementsInterface'))
+                                ->onlyMethods(array('toPhpReflectionClass', 'implementsInterface'))
                                 ->setConstructorArgs(array($servlet, array(), array()))
                                 ->getMock();
 
@@ -430,11 +430,10 @@ class ServletDescriptorTest extends \PHPUnit_Framework_TestCase implements Servl
      * name doesn't match when try to merge to descriptor instances.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Servlet\ServletException
      */
     public function testMergeWithException()
     {
-
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
         // initialize the configuration
         $node = new ServletNode();
         $node->initFromFile(__DIR__ . '/_files/dd-servlet.xml');

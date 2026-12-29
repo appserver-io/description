@@ -39,7 +39,7 @@ class IgnoredAnnotationNode extends AbstractValueNode
      *
      * @param \AppserverIo\Configuration\Interfaces\ValueInterface|null $nodeValue The node value
      */
-    public function __construct(ValueInterface $nodeValue = null)
+    public function __construct(?ValueInterface $nodeValue = null)
     {
         $this->nodeValue = $nodeValue;
     }

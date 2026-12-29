@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Description\Api\Node;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Description\Annotations as DI;
 use AppserverIo\Configuration\Interfaces\ValueInterface;
@@ -99,7 +99,7 @@ class ParamNode extends AbstractValueNode
      * @param boolean                                              $constant  TRUE if the value is a constant, else FALSE
      * @param boolean                                              $env       TRUE if the value is an environment variable, else FALSE
      */
-    public function __construct($name = '', $type = '', ValueInterface $nodeValue = null, $constant = false, $env = false)
+    public function __construct($name = '', $type = '', ?ValueInterface $nodeValue = null, $constant = false, $env = false)
     {
 
         // initialize the UUID
@@ -184,7 +184,7 @@ class ParamNode extends AbstractValueNode
             case 'bool':
             case 'boolean':
                 // bool + boolean needs custom handling
-                $value = Boolean::valueOf(new String($value))->booleanValue();
+                $value = Boolean::valueOf(new Strng($value))->booleanValue();
                 break;
             default:
                 // all other can go the same way

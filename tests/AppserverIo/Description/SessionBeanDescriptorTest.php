@@ -36,13 +36,13 @@ use AppserverIo\Description\Api\Node\MessageDrivenNode;
  *
  * @EPB\Stateless
  */
-class SessionBeanDescriptorTest extends \PHPUnit_Framework_TestCase
+class SessionBeanDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * The abstract descriptor instance we want to test.
      *
-     * @var \PHPUnit_Framework_MockObject_MockObject
+     * @var \PHPUnit\Framework\MockObject\MockObject
      */
     protected $descriptor;
 
@@ -64,12 +64,12 @@ class SessionBeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the descriptor instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->descriptor = $this->getMockBuilder('AppserverIo\Description\SessionBeanDescriptor')
-            ->setMethods(array('getAnnotationClass'))
+            ->onlyMethods(array('getAnnotationClass'))
             ->getMockForAbstractClass();
     }
 

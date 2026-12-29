@@ -20,14 +20,14 @@
 
 namespace AppserverIo\Description\Api\Node;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Configuration\Configuration;
 use AppserverIo\Configuration\Interfaces\NodeInterface;
 use AppserverIo\Configuration\Interfaces\ConfigurationInterface;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Lang\Integer;
-use AppserverIo\Lang\Float;
+use AppserverIo\Lang\Flt;
 use AppserverIo\Properties\PropertiesUtil;
 use AppserverIo\Properties\PropertiesInterface;
 use AppserverIo\Properties\Filter\PropertyStreamFilterParams;
@@ -459,7 +459,7 @@ abstract class AbstractNode implements NodeInterface
                     return;
                 }
 
-                $integer = Integer::valueOf(new String($configuration->getData($reflectionProperty->getName())));
+                $integer = Integer::valueOf(new Strng($configuration->getData($reflectionProperty->getName())));
                 return $this->{$reflectionProperty->getName()} = $integer->intValue();
 
             case 'float': // float => validate and transform the value
@@ -468,7 +468,7 @@ abstract class AbstractNode implements NodeInterface
                     return;
                 }
 
-                $float = Float::valueOf(new String($configuration->getData($reflectionProperty->getName())));
+                $float = Flt::valueOf(new Strng($configuration->getData($reflectionProperty->getName())));
                 return $this->{$reflectionProperty->getName()} = $float->floatValue();
 
             case 'double': // double => validate and transform the value
@@ -477,7 +477,7 @@ abstract class AbstractNode implements NodeInterface
                     return;
                 }
 
-                $float = Float::valueOf(new String($configuration->getData($reflectionProperty->getName())));
+                $float = Flt::valueOf(new Strng($configuration->getData($reflectionProperty->getName())));
                 return $this->{$reflectionProperty->getName()} = $float->doubleValue();
 
             case 'boolean': // boolean => validate and transform the value
@@ -486,7 +486,7 @@ abstract class AbstractNode implements NodeInterface
                     return;
                 }
 
-                $boolean = Boolean::valueOf(new String($configuration->getData($reflectionProperty->getName())));
+                $boolean = Boolean::valueOf(new Strng($configuration->getData($reflectionProperty->getName())));
                 return $this->{$reflectionProperty->getName()} = $boolean->booleanValue();
 
             default: // we don't support other node types

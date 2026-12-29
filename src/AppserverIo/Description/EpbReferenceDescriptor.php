@@ -331,7 +331,7 @@ class EpbReferenceDescriptor extends AbstractReferenceDescriptor implements EpbR
         }
 
         // query for the reference position
-        if ($position = (integer) $configuration->getPosition()) {
+        if ($position = (int) $configuration->getPosition()) {
             $this->setPosition($position);
         }
 

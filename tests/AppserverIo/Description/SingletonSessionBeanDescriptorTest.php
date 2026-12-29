@@ -37,7 +37,7 @@ use AppserverIo\Description\Api\Node\MessageDrivenNode;
  * @EPB\Singleton
  * @EPB\Startup
  */
-class SingletonSessionBeanDescriptorTest extends \PHPUnit_Framework_TestCase
+class SingletonSessionBeanDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -51,9 +51,9 @@ class SingletonSessionBeanDescriptorTest extends \PHPUnit_Framework_TestCase
      * Initializes the descriptor instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->descriptor = new SingletonSessionBeanDescriptor();
     }
